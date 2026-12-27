@@ -1,0 +1,30 @@
+class Solution {
+public:
+    int numDecodings(string s) {
+        int n = s.size();
+
+        vector<int> dp(n + 1, 0);
+
+        dp[0] = 1;
+
+        for(int i = 1; i <= n; i++) {
+
+            // Choice 1: Single digit
+            if(s[i-1] != '0') {
+                dp[i] += dp[i-1];
+            }
+
+            // Choice 2: Two digits
+            if(i >= 2) {
+                int num = (s[i-2] - '0') * 10 +
+                          (s[i-1] - '0');
+
+                if(num >= 10 && num <= 26) {
+                    dp[i] += dp[i-2];
+                }
+            }
+        }
+
+        return dp[n];
+    }
+};
